@@ -1,0 +1,16 @@
+{
+  "title": "12월 11일(금) 미국 증시 등락률",
+  "subtitle": "종가 기준 · 지수 3개는 반등, 유가·변동성지수는 급락",
+  "source": "Source: 공개 보도 종가 기준",
+  "sort": "desc",
+  "unit": "%",
+  "items": [
+    {"name": "필라델피아 반도체", "value": 4.24, "color": "accent"},
+    {"name": "나스닥", "value": 1.09},
+    {"name": "S&P 500", "value": 0.28},
+    {"name": "다우존스", "value": -0.31},
+    {"name": "WTI 유가", "value": -5.75},
+    {"name": "브렌트유", "value": -6.0},
+    {"name": "VIX", "value": -11.36}
+  ]
+}

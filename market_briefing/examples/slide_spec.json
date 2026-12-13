@@ -1,0 +1,35 @@
+{
+  "kicker": "미국 증시 1분 브리핑",
+  "title": {"line1": "유가 급락이", "line2": "살린 나스닥"},
+  "subtitle": "그래도 2주 연속 주간 하락",
+  "summary": [
+    {"mark": "①", "head": "유가 -6% 급락이 지수를 살렸다", "sub": "WTI 77.20달러 · 8월 이후 최저", "color": "green"},
+    {"mark": "②", "head": "3대 지수는 2주 연속 주간 하락", "sub": "나스닥 +1.09% 반등은 추세 아님", "color": "red"},
+    {"mark": "③", "head": "다음 주 변수는 실적·소매판매·금리", "sub": "연준은 여전히 매파", "color": "gold"}
+  ],
+  "chart": {
+    "image": "chart.png",
+    "label": "12월 11일(금) 종가 기준",
+    "heading": "무엇이 올랐나",
+    "chips": [
+      {"label": "반도체", "value": "+4.24%", "color": "green"},
+      {"label": "나스닥", "value": "+1.09%", "color": "green"},
+      {"label": "브렌트 유가", "value": "-6.00%", "color": "red"}
+    ]
+  },
+  "visual": {
+    "image": "cartoon.png",
+    "heading": "다음 주 체크포인트",
+    "items": [
+      {"head": "마이크론 실적", "sub": "18일 새벽 · HBM 수주잔고"},
+      {"head": "미국 소매판매", "sub": "16일 22:30 · 연말 소비"},
+      {"head": "BOJ 금리 결정", "sub": "18일 · 동시만기 수급"}
+    ]
+  },
+  "outro": {
+    "brand": "마켓 시그널 랩",
+    "tagline": "매일 아침 1분 시황",
+    "note": "수치는 12월 11일(금) 종가 기준\n투자 권유가 아닙니다"
+  },
+  "durations": {"summary": 6, "chart": 7, "visual": 6, "outro": 4}
+}

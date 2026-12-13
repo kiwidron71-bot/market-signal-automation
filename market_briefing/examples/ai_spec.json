@@ -1,0 +1,26 @@
+{
+  "clip_dir": "ai_frames",
+  "intro": {
+    "kicker": "AI 클립 · 1분 시황",
+    "title": {"line1": "유가 급락이", "line2": "살린 나스닥"},
+    "subtitle": "그래도 2주 연속 주간 하락"
+  },
+  "label": "12월 11일(금) 종가 기준",
+  "captions": [
+    {"start": 0.0, "end": 2.8, "text": "반도체 +4.24% · 나스닥 +1.09%", "color": "green"},
+    {"start": 2.8, "end": 5.6, "text": "WTI -5.75% · 브렌트 -6.00%", "color": "red"},
+    {"start": 5.6, "end": 8.2, "text": "그래도 2주 연속 주간 하락", "color": "gold"}
+  ],
+  "outro": {
+    "heading": "다음 주 체크포인트",
+    "items": [
+      {"head": "마이크론 실적", "sub": "18일 새벽 · HBM 수주잔고"},
+      {"head": "미국 소매판매", "sub": "16일 22:30 · 연말 소비"},
+      {"head": "BOJ 금리 결정", "sub": "18일 · 동시만기 수급"}
+    ],
+    "brand": "마켓 시그널 랩",
+    "tagline": "매일 아침 1분 시황",
+    "note": "수치는 12월 11일(금) 종가 기준\n투자 권유가 아닙니다"
+  },
+  "durations": {"intro": 2.5, "clip": 8.0, "outro": 5.0}
+}

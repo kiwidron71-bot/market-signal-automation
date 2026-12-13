@@ -1,0 +1,26 @@
+# 비밀·개인정보
+.env
+.env.*
+!.env.example
+*.token
+*.key
+
+# 실행 상태 / 산출물
+state/
+logs/
+drafts/
+_frames_slide/
+_frames_ai/
+ai_frames/
+*.mp4
+*.tmp
+
+# 파이썬
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
