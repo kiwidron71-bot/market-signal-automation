@@ -28,6 +28,8 @@ ai_spec.json (모든 키는 선택)
             "note": "수치는 12월 11일(금) 종가 기준\\n투자 권유가 아닙니다"},
   "durations": {"intro": 2.5, "clip": 8.0, "outro": 5.0}
 }
+
+나레이션 음성과 하이라이트 종목 카드까지 넣은 매일 쇼츠는 `make_shorts_ai_v4.py`(+`tts_narration.py`)를 쓴다.
 """
 from __future__ import annotations
 

@@ -41,6 +41,7 @@ slide_spec.json (모든 키는 선택, 없는 장면은 자동으로 건너뜀)
 from __future__ import annotations
 
 import argparse
+import glob
 import json
 import math
 import os
@@ -80,14 +81,25 @@ _BASE: Image.Image | None = None
 _FONT_CACHE: dict[int, ImageFont.FreeTypeFont] = {}
 
 
+def find_font() -> str | None:
+    """후보 경로 → 배포판별 glob 순으로 한글 폰트를 찾는다."""
+    for cand in FONT_CANDIDATES:
+        if os.path.exists(cand):
+            return cand
+    patterns = ["NotoSansCJKkr-Regular.ttf", "NotoSansCJK-Regular.ttc",
+                "NanumGothic.ttf", "NanumBarunGothic.ttf", "malgun.ttf"]
+    for pat in patterns:
+        hits = sorted(glob.glob(f"/usr/share/fonts/**/{pat}", recursive=True))
+        if hits:
+            return hits[0]
+    return None
+
+
 def set_font(path: str | None) -> None:
     """사용할 한글 폰트 파일 지정 (없으면 후보 경로 자동 탐색)."""
     global _FONT_PATH, _FONT_CACHE
     if path is None:
-        for cand in FONT_CANDIDATES:
-            if os.path.exists(cand):
-                path = cand
-                break
+        path = find_font()
     if path and not os.path.exists(path):
         raise SystemExit(f"폰트 파일이 없습니다: {path}")
     _FONT_PATH = path

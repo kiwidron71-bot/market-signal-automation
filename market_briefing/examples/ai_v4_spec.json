@@ -1,0 +1,114 @@
+{
+  "clip_dir": "ai_frames",
+  "clip_fps": 24,
+  "slow": 0.72,
+  "narration": {
+    "audio": "2026-12-11-narration.mp3",
+    "marks": "2026-12-11-narration.mp3.marks.json"
+  },
+  "tail": 0.6,
+  "bgm": {"audio": null, "volume": 0.12},
+  "scenes": [
+    {
+      "type": "intro",
+      "from": {"sentence": 0},
+      "kicker": "미국 증시 30초 마감",
+      "title": ["유가 급락이", "살린 반도체"],
+      "subtitle": "12월 11일(금) 미국 정규장 종가 기준",
+      "footnote": "오늘의 하이라이트 종목 3"
+    },
+    {
+      "type": "metric",
+      "from": {"sentence": 1},
+      "heading": "유가가 이번 주를 흔들었습니다",
+      "cards": [
+        {"label": "WTI 서부텍사스유", "value": "-5.75%", "color": "red",
+         "note": "77.20달러 · 8월 초 이후 최저"},
+        {"label": "브렌트유", "value": "-6.00% · 84.77달러", "color": "red"}
+      ],
+      "note": "이란 긴장 완화 → 위험 프리미엄 축소"
+    },
+    {
+      "type": "chart",
+      "from": {"sentence": 2},
+      "title": "무엇이 올랐나",
+      "subtitle": "12월 11일(금) 종가 · 등락률",
+      "image": "2026-12-11-market-chart.png",
+      "crop": [0, 252, 1840, 1104],
+      "chips": [
+        {"label": "나스닥", "value": "+1.09%", "color": "green"},
+        {"label": "반도체(SOX)", "value": "+4.24%", "color": "green"},
+        {"label": "다우", "value": "-0.31%", "color": "red"}
+      ],
+      "note": "S&P500 +0.28% · VIX -11.4%"
+    },
+    {
+      "type": "highlights",
+      "from": {"sentence": 3},
+      "kicker": "오늘의 하이라이트",
+      "title": "종목별로 보면",
+      "cards": [
+        {"tag": "우량주 급등", "tag_color": "green", "name": "마이크론  MU",
+         "value": "+6.62%", "color": "green", "right": "756.75달러",
+         "note": "차량용 D램 LPDDR6 인증 샘플 출하"},
+        {"tag": "4거래일 연속 상승", "tag_color": "gold", "name": "브로드컴  AVGO",
+         "value": "+8.72%", "color": "green", "right": "350.80달러",
+         "note": "AI 칩 매출 +245% · 주간 +10.6%"}
+      ],
+      "footnote": "지수가 3% 빠진 한 주, 브로드컴은 두 자릿수 상승"
+    },
+    {
+      "type": "rows",
+      "from": {"sentence": 4},
+      "title": "반대로 유가에 직격탄",
+      "subtitle": "우량 에너지주 5%대 급락",
+      "rows": [
+        {"name": "셰브론  CVX", "value": "-5.50%", "color": "red"},
+        {"name": "엑슨모빌  XOM", "value": "-5.30%", "color": "red"},
+        {"name": "에너지 업종  XLE", "value": "-4.81%", "color": "red"}
+      ],
+      "note": "유가 하락 → 정유주 약세 · 항공주 급등"
+    },
+    {
+      "type": "image",
+      "from": {"sentence": 5},
+      "title": "그래도 2주 연속 하락",
+      "image": "2026-12-11-market-cartoon.png",
+      "pills": [
+        {"label": "다우", "value": "-3.48%", "color": "gold"},
+        {"label": "S&P500", "value": "-3.17%", "color": "gold"},
+        {"label": "나스닥", "value": "-2.48%", "color": "gold"}
+      ],
+      "note": "연준의 매파적 인상도 부담으로 남았습니다"
+    },
+    {
+      "type": "checklist",
+      "from": {"sentence": 6},
+      "title": "다음 주 체크포인트",
+      "subtitle": "방향을 가를 세 가지",
+      "items": [
+        {"date": "12/15", "head": "오라클 실적", "sub": "클라우드 성장·데이터센터 자금조달"},
+        {"date": "12/18", "head": "마이크론 실적", "sub": "HBM 수주잔고 · 매출 615억 달러 전망"},
+        {"date": "12/18", "head": "일본은행 금리 결정", "sub": "동시만기·나스닥100 리밸런싱 겹침"}
+      ],
+      "note": "수치는 12월 11일 종가 기준 · 투자 권유 아님",
+      "brand": "마켓 시그널 랩"
+    }
+  ],
+  "captions": [
+    {"from": {"sentence": 0, "offset": 0.15}, "to": {"sentence": 0, "offset": 4.5},
+     "text": "유가 급락이 뉴욕 증시를 살렸습니다", "color": "white"},
+    {"from": {"sentence": 1, "offset": 0.20}, "to": {"sentence": 1, "offset": 3.0},
+     "text": "WTI -5.75% · 77.20달러", "color": "red"},
+    {"from": {"sentence": 2, "offset": 0.25}, "to": {"sentence": 2, "offset": 3.0},
+     "text": "나스닥 +1.09%", "color": "green"},
+    {"from": {"sentence": 3, "offset": 0.30}, "to": {"sentence": 3, "offset": 6.7},
+     "text": "브로드컴 +8.72% · 4거래일 연속", "color": "green"},
+    {"from": {"sentence": 4, "offset": 0.30}, "to": {"sentence": 4, "offset": 3.0},
+     "text": "셰브론 -5.50% · 엑슨모빌 -5.30%", "color": "red"},
+    {"from": {"sentence": 5, "offset": 0.25}, "to": {"sentence": 5, "offset": 2.6},
+     "text": "3대 지수 2주 연속 하락", "color": "gold"},
+    {"from": {"sentence": 6, "offset": 0.30}, "to": {"sentence": 6, "offset": 4.0},
+     "text": "다음 주는 오라클·마이크론 실적", "color": "white"}
+  ]
+}

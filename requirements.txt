@@ -1,7 +1,8 @@
 # 파이썬 패키지 (Python 3.9+)
 matplotlib>=3.6
 Pillow>=10.1
+edge-tts>=7.0
 
 # 시스템 패키지
-# ffmpeg  — 쇼츠 mp4 인코딩 (apt install ffmpeg / brew install ffmpeg)
+# ffmpeg  — 쇼츠 mp4 인코딩·오디오 합치기 (apt install ffmpeg / brew install ffmpeg)
 # 한글 폰트 — fonts-noto-cjk 또는 fonts-nanum (리눅스)
