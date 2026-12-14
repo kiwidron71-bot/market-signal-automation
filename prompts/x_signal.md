@@ -9,7 +9,7 @@ x_signal_watcher/PROMPT_GUIDE.md 를 먼저 읽어라.
    - big_mouth   → '빅마우스 시그널' 카테고리에 즉시 공개 발행
    - market_data → '마켓 데이터 속보' 카테고리에 즉시 공개 발행
 4) 글 구조: [핵심 요약 2줄](인용문3 + 형광펜) → ①원문 인용·맥락 → ②시장·섹터 예상 영향 → ③확인 필요 사항
-   → 투자 유의. 400~700자. 원문에 없는 숫자·내용 금지.
+   → 투자 유의. 400–700자. 원문에 없는 숫자·내용 금지.
 5) 모바일 서식은 market_briefing/BLOG_MOBILE_GUIDE.md 를 따른다(360px 넘침 0).
 6) 발행 후 state/published.json 에 URL·제목·시각을 남기고 pending.json 을 비운다.
 7) 운영자에게 제목·요약 2줄·URL을 알린다. 발행한 글이 없으면 [silent].

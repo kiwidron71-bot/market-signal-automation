@@ -15,7 +15,7 @@
 2) 차트를 만든다.
    python3 market_briefing/make_chart.py --data "나스닥=..,S&P 500=..,다우존스=..,WTI 유가=..,VIX=.." \
        --title "12월 O일(○) 미국 증시 등락률" --subtitle "종가 기준 · 한 줄 요약" --preset mobile --out drafts/{날짜}-market-chart.png
-3) PROMPT_GUIDE 3장 구조대로 1,200~1,600자 두괄식 원고를 쓴다.
+3) PROMPT_GUIDE 3장 구조대로 1,200–1,600자 두괄식 원고를 쓴다.
    맨 위 [오늘의 3줄 핵심 요약] = 인용문3(style3) + 굵게 + 형광펜(#f6e199 수치 / #ffc1c8 결론)
    ①거시 → ②지수·섹터 → ③🔥 하이라이트 종목(우량주 ±5% 이상, 3거래일 이상 연속 상승 + 누적 상승률) → ④다음 일정
    맨 아래 출처 줄(매체명·기사 제목·보도일)과 투자 유의 문구.
@@ -24,7 +24,7 @@
    python3 market_briefing/tools/check_mobile_width.py drafts/{날짜}-us-market.html --static
 5) 블로그 관리자에 제목·본문·이미지 2장을 올리고 **임시저장**한다(공개는 운영자가 요청할 때만).
 6) 쇼츠 v6 (한국어 + 영문, 2채널 공개 업로드):
-   - 대본: market_briefing/examples/v6_lines_daily_ko.json 을 복사해 8~9문장으로 새로 쓴다(20~28초).
+   - 대본: market_briefing/examples/v6_lines_daily_ko.json 을 복사해 8–9문장으로 새로 쓴다(20–28초).
      숫자는 소리나는 대로. 화면 자막은 원표기. 마지막 줄은 채널 브랜드.
    - TTS: python3 market_briefing/tts_v6.py --lines drafts/{날짜}-lines-ko.json --out drafts/_tts/{날짜}-ko
    - 사진: python3 market_briefing/tools/wikimedia_photos.py --map drafts/{날짜}-photos.json --out drafts/_photos
