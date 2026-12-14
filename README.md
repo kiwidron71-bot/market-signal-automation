@@ -23,7 +23,7 @@ X(트위터)의 시장 인물 발언을 5분 간격으로 감시해 블로그에
 | `instagram_lookbook/` | AI 가상 모델 룩북 제작·캡션·법 기준 | `PROMPT_GUIDE.md` |
 | `other_workflows/` | 서울 아파트 경매 필터, 무료 이벤트·출석체크 | `auction_filter_rules.md` 등 |
 | `prompts/` | 위 작업을 에이전트에게 넘길 때 쓰는 프롬프트 9종 | — |
-| `.github/workflows/` | GitHub Actions 예시(일간·주말·X 감시) | — |
+| `github-actions/` | GitHub Actions 워크플로 예시(일간·주말·X 감시) — `.github/workflows/` 로 복사해 쓴다 | — |
 
 ### 1-1. 이 키트가 만드는 결과물
 
@@ -88,7 +88,7 @@ export-automation-kit/
 │  ├─ auction_filter_rules.md       ← 서울 6개 구·20억·2006년 이후·권리 필터
 │  └─ free_events_and_checkins.md   ← 무료 응모·출석체크·로그인 우회
 ├─ prompts/                         ← 에이전트에 넘길 작업 지시문 9종
-└─ .github/workflows/               ← daily-briefing / weekly-briefing / x-signal-watch
+└─ github-actions/                  ← daily-briefing / weekly-briefing / x-signal-watch (복사해서 .github/workflows/ 로)
 ```
 
 ---
@@ -343,7 +343,9 @@ WantedBy=timers.target
 
 ### 6-2. GitHub Actions
 
-`.github/workflows/` 에 예시 3개가 있다. **cron은 UTC** 이므로 07:00 KST = 전날 22:00 UTC 로 적었다.
+`github-actions/` 에 워크플로 예시 3개가 있다. 쓰려면 저장소에 `.github/workflows/` 폴더를 만들고 파일을 옮긴 뒤
+(git 이 `workflows` 쓰기 권한을 요구할 수 있다), GitHub Settings → Secrets 에 키를 넣는다.
+**cron은 UTC** 이므로 07:00 KST = 전날 22:00 UTC 로 적었다.
 
 | 워크플로 | cron(UTC) | 뜻 |
 |---|---|---|
