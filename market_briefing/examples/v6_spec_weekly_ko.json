@@ -1,0 +1,343 @@
+{
+  "lang": "ko",
+  "photos_dir": "_photos",
+  "tts_dir": "_tts/weekly_ko",
+  "brand_line": "s9",
+  "lead": 0.3,
+  "gap": 0.14,
+  "gaps": {
+    "s1": 0.26
+  },
+  "tail": 0.62,
+  "cut_pad": 0.06,
+  "boom_cuts": [
+    2,
+    5
+  ],
+  "brand": {
+    "name": "마켓 데일리 브리프",
+    "sub": "미국 증시 · 주간 프리뷰",
+    "credit": "사진 · Wikimedia Commons (PD · CC BY)"
+  },
+  "shots": [
+    {
+      "key": "s1",
+      "photo": "nyse6.jpg",
+      "badge": "주간 프리뷰",
+      "kb": {
+        "z0": 1.0,
+        "z1": 1.11,
+        "cx0": 0.5,
+        "cy0": 0.46,
+        "cx1": 0.49,
+        "cy1": 0.42
+      },
+      "title": [
+        [
+          "이번 주 미 증시,",
+          "white"
+        ],
+        [
+          "\n3대 관문",
+          "yellow"
+        ]
+      ],
+      "title_size": 100,
+      "cap": [
+        [
+          "물가 · 소비 · AI 실적",
+          "white"
+        ]
+      ]
+    },
+    {
+      "key": "s2",
+      "photo": "fed.jpg",
+      "kb": {
+        "z0": 1.1,
+        "z1": 1.0,
+        "cx0": 0.5,
+        "cy0": 0.5,
+        "cx1": 0.48,
+        "cy1": 0.46
+      },
+      "title": [
+        [
+          "화요일 · 11월 PPI",
+          "offwhite"
+        ]
+      ],
+      "title_size": 50,
+      "mid": [
+        [
+          "-0.2%",
+          "yellow"
+        ],
+        [
+          " 예상",
+          "white"
+        ]
+      ],
+      "mid_size": 96,
+      "mid2": [
+        [
+          "10월 +0.3% → 하락 전환",
+          "offwhite"
+        ]
+      ],
+      "cap": [
+        [
+          "15일 22:30 발표",
+          "white"
+        ]
+      ]
+    },
+    {
+      "key": "s3",
+      "photo": "mall.jpg",
+      "kb": {
+        "z0": 1.02,
+        "z1": 1.13,
+        "cx0": 0.5,
+        "cy0": 0.45,
+        "cx1": 0.5,
+        "cy1": 0.52
+      },
+      "title": [
+        [
+          "수요일 · 소매판매",
+          "offwhite"
+        ]
+      ],
+      "title_size": 50,
+      "mid": [
+        [
+          "보합",
+          "yellow"
+        ],
+        [
+          " (0.0%) 예상",
+          "white"
+        ]
+      ],
+      "mid_size": 96,
+      "mid2": [
+        [
+          "연말 소비 체력 확인",
+          "offwhite"
+        ]
+      ],
+      "cap": [
+        [
+          "16일 22:30 발표 · 휘발유 급락 반영",
+          "white"
+        ]
+      ]
+    },
+    {
+      "key": "s4",
+      "photo": "oracle_hq.jpg",
+      "kb": {
+        "z0": 1.12,
+        "z1": 1.01,
+        "cx0": 0.5,
+        "cy0": 0.52,
+        "cx1": 0.53,
+        "cy1": 0.49
+      },
+      "title": [
+        [
+          "화 새벽 · 오라클 실적",
+          "offwhite"
+        ]
+      ],
+      "title_size": 50,
+      "mid": [
+        [
+          "매출 213억$",
+          "yellow"
+        ],
+        [
+          "\nEPS 1.89$",
+          "white"
+        ]
+      ],
+      "mid_size": 92,
+      "cap": [
+        [
+          "9월 실적 후 -42%",
+          "white"
+        ],
+        [
+          "\n21일 나스닥100 편입",
+          "yellow"
+        ]
+      ]
+    },
+    {
+      "key": "s5",
+      "photo": "micron_fab.jpg",
+      "kb": {
+        "z0": 1.03,
+        "z1": 1.12,
+        "cx0": 0.47,
+        "cy0": 0.5,
+        "cx1": 0.52,
+        "cy1": 0.5
+      },
+      "title": [
+        [
+          "금 새벽 · 마이크론 실적",
+          "offwhite"
+        ]
+      ],
+      "title_size": 50,
+      "mid": [
+        [
+          "주간 ",
+          "white"
+        ],
+        [
+          "+4.1%",
+          "yellow"
+        ]
+      ],
+      "mid_size": 96,
+      "mid2": [
+        [
+          "필반도체, 금요일 하루 +4.2% 반등",
+          "yellow"
+        ]
+      ],
+      "cap": [
+        [
+          "매출 615억$ 가이던스 주목",
+          "white"
+        ]
+      ]
+    },
+    {
+      "key": "s6",
+      "photo": "bank_wall.jpg",
+      "kb": {
+        "z0": 1.0,
+        "z1": 1.09,
+        "cx0": 0.5,
+        "cy0": 0.52,
+        "cx1": 0.52,
+        "cy1": 0.44
+      },
+      "title": [
+        [
+          "은행주 · 10거래일 연속 하락",
+          "offwhite"
+        ]
+      ],
+      "title_size": 46,
+      "mid": [
+        [
+          "2005년 이후",
+          "yellow"
+        ],
+        [
+          "\n최장 기록",
+          "white"
+        ]
+      ],
+      "mid_size": 96,
+      "mid2": [
+        [
+          "8월 고점 대비 -19%",
+          "offwhite"
+        ]
+      ],
+      "cap": [
+        [
+          "KBE · 금리 경로가 변수",
+          "white"
+        ]
+      ]
+    },
+    {
+      "key": "s7",
+      "photo": "boj.jpg",
+      "kb": {
+        "z0": 1.01,
+        "z1": 1.12,
+        "cx0": 0.5,
+        "cy0": 0.5,
+        "cx1": 0.46,
+        "cy1": 0.46
+      },
+      "title": [
+        [
+          "금요일 · 리스크 3중첩",
+          "offwhite"
+        ]
+      ],
+      "title_size": 50,
+      "mid": [
+        [
+          "일본은행 · 동시만기",
+          "white"
+        ],
+        [
+          "\n나스닥100 리밸런싱",
+          "yellow"
+        ]
+      ],
+      "mid_size": 84,
+      "cap": [
+        [
+          "1.25 → 1.50% 인상 예상",
+          "white"
+        ]
+      ]
+    },
+    {
+      "key": "s8",
+      "photo": "datacenter.jpg",
+      "kb": {
+        "z0": 1.0,
+        "z1": 1.08,
+        "cx0": 0.41,
+        "cy0": 0.5,
+        "cx1": 0.45,
+        "cy1": 0.52
+      },
+      "title": [
+        [
+          "주목 섹터",
+          "offwhite"
+        ]
+      ],
+      "title_size": 50,
+      "ticker": [
+        [
+          "반도체·AI 인프라",
+          "MU · NVDA · AVGO",
+          "white"
+        ],
+        [
+          "클라우드",
+          "ORCL · MSFT",
+          "yellow"
+        ]
+      ],
+      "tick_note": [
+        [
+          "숫자보다 ",
+          "white"
+        ],
+        [
+          "금리·달러 반응",
+          "yellow"
+        ],
+        [
+          "을 먼저",
+          "white"
+        ]
+      ]
+    }
+  ]
+}

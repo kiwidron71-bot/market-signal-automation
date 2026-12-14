@@ -1,0 +1,312 @@
+{
+  "_comment": "쇼츠 v6 컷 구성 스펙 예시(한국어 데일리). key는 대본(tts lines)의 문장 키와 같아야 하고, 컷 경계는 그 문장의 시작 시각에서 자동으로 계산된다. color는 white|yellow|offwhite|red|black 또는 #rrggbb.",
+  "lang": "ko",
+  "photos_dir": "_photos",
+  "tts_dir": "_tts/ko",
+  "brand_line": "s9",
+  "lead": 0.3,
+  "gap": 0.14,
+  "gaps": {
+    "s1": 0.26
+  },
+  "tail": 0.62,
+  "cut_pad": 0.06,
+  "boom_cuts": [
+    3,
+    5
+  ],
+  "brand": {
+    "name": "마켓 데일리 브리프",
+    "sub": "미국 증시 · 매일 브리핑",
+    "credit": "사진 · Wikimedia Commons (PD · CC BY)"
+  },
+  "shots": [
+    {
+      "key": "s1",
+      "photo": "trump_portrait.jpg",
+      "badge": "속보",
+      "kb": {
+        "z0": 1.0,
+        "z1": 1.11,
+        "cx0": 0.5,
+        "cy0": 0.46,
+        "cx1": 0.49,
+        "cy1": 0.42
+      },
+      "title": [
+        [
+          "이란전,",
+          "white"
+        ],
+        [
+          "\n공세로 끝낼 수도",
+          "yellow"
+        ]
+      ],
+      "title_size": 104,
+      "cap": [
+        [
+          "트럼프 ",
+          "white"
+        ],
+        [
+          "\"공세로 나가",
+          "yellow"
+        ],
+        [
+          "\n전부 끝낼 수도\"",
+          "yellow"
+        ]
+      ]
+    },
+    {
+      "key": "s2",
+      "photo": "capitol.jpg",
+      "kb": {
+        "z0": 1.1,
+        "z1": 1.0,
+        "cx0": 0.52,
+        "cy0": 0.5,
+        "cx1": 0.48,
+        "cy1": 0.48
+      },
+      "title": [
+        [
+          "미 의회 · 국방예산 교착",
+          "offwhite"
+        ]
+      ],
+      "title_size": 50,
+      "mid": [
+        [
+          "전쟁 자금",
+          "yellow"
+        ],
+        [
+          " 제한",
+          "white"
+        ]
+      ],
+      "mid_size": 92,
+      "cap": [
+        [
+          "민주당, 이란 작전 자금 제한 법안",
+          "white"
+        ]
+      ]
+    },
+    {
+      "key": "s3",
+      "photo": "capitol_dome.jpg",
+      "kb": {
+        "z0": 1.02,
+        "z1": 1.13,
+        "cx0": 0.5,
+        "cy0": 0.45,
+        "cx1": 0.5,
+        "cy1": 0.52
+      },
+      "title": [
+        [
+          "미 의회 · 국방예산 교착",
+          "offwhite"
+        ]
+      ],
+      "title_size": 50,
+      "mid": [
+        [
+          "거부권 시사",
+          "yellow"
+        ]
+      ],
+      "mid_size": 118,
+      "cap": [
+        [
+          "\"그런 법이 오면 거부권\"",
+          "yellow"
+        ],
+        [
+          " 시사",
+          "white"
+        ]
+      ]
+    },
+    {
+      "key": "s4",
+      "photo": "terminal.jpg",
+      "kb": {
+        "z0": 1.12,
+        "z1": 1.01,
+        "cx0": 0.5,
+        "cy0": 0.52,
+        "cx1": 0.53,
+        "cy1": 0.49
+      },
+      "title": [
+        [
+          "국제유가 · 원유 수송",
+          "offwhite"
+        ]
+      ],
+      "title_size": 50,
+      "mid": [
+        [
+          "브렌트 $85",
+          "yellow"
+        ],
+        [
+          "\nWTI $77",
+          "white"
+        ]
+      ],
+      "mid_size": 104,
+      "cap": [
+        [
+          "브렌트유 $85 · WTI $77 부근",
+          "white"
+        ]
+      ]
+    },
+    {
+      "key": "s5",
+      "photo": "refinery_jx.jpg",
+      "kb": {
+        "z0": 1.03,
+        "z1": 1.12,
+        "cx0": 0.47,
+        "cy0": 0.5,
+        "cx1": 0.52,
+        "cy1": 0.5
+      },
+      "title": [
+        [
+          "국제유가 · 원유 수송",
+          "offwhite"
+        ]
+      ],
+      "title_size": 50,
+      "mid": [
+        [
+          "급등 없음",
+          "white"
+        ]
+      ],
+      "mid_size": 110,
+      "mid2": [
+        [
+          "금요일 -6% 이어 약세",
+          "yellow"
+        ]
+      ],
+      "cap": [
+        [
+          "유가 약세 · 급등 없음",
+          "white"
+        ]
+      ]
+    },
+    {
+      "key": "s6",
+      "photo": "nyse6.jpg",
+      "kb": {
+        "z0": 1.0,
+        "z1": 1.09,
+        "cx0": 0.5,
+        "cy0": 0.52,
+        "cx1": 0.52,
+        "cy1": 0.44
+      },
+      "title": [
+        [
+          "뉴욕증시 · 지수선물",
+          "offwhite"
+        ]
+      ],
+      "title_size": 50,
+      "mid": [
+        [
+          "S&P500 선물 ",
+          "white"
+        ],
+        [
+          "+0.4%",
+          "yellow"
+        ]
+      ],
+      "mid_size": 90,
+      "cap": [
+        [
+          "S&P500 선물 +0.4~0.5%",
+          "white"
+        ]
+      ]
+    },
+    {
+      "key": "s7",
+      "photo": "gold2.jpg",
+      "kb": {
+        "z0": 1.01,
+        "z1": 1.12,
+        "cx0": 0.5,
+        "cy0": 0.5,
+        "cx1": 0.46,
+        "cy1": 0.46
+      },
+      "title": [
+        [
+          "안전자산 · 금",
+          "offwhite"
+        ]
+      ],
+      "title_size": 50,
+      "mid": [
+        [
+          "금 ",
+          "white"
+        ],
+        [
+          "+0.2%",
+          "yellow"
+        ]
+      ],
+      "mid_size": 118,
+      "mid2": [
+        [
+          "시장은 아직 차분",
+          "offwhite"
+        ]
+      ]
+    },
+    {
+      "key": "s8",
+      "photo": "pentagon.jpg",
+      "kb": {
+        "z0": 1.0,
+        "z1": 1.08,
+        "cx0": 0.41,
+        "cy0": 0.5,
+        "cx1": 0.45,
+        "cy1": 0.52
+      },
+      "title": [
+        [
+          "관련 티커",
+          "offwhite"
+        ]
+      ],
+      "title_size": 50,
+      "ticker": [
+        [
+          "에너지",
+          "USO · XLE",
+          "white"
+        ],
+        [
+          "방산",
+          "LMT · RTX",
+          "yellow"
+        ]
+      ]
+    }
+  ]
+}

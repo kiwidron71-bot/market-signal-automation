@@ -55,7 +55,7 @@
     {"type": "checklist", "from": {"sentence": 6}, "title": "다음 주 체크포인트",
      "subtitle": "방향을 가를 세 가지",
      "items": [{"date": "12/15", "head": "오라클 실적", "sub": "클라우드 성장·데이터센터 자금조달"}],
-     "note": "수치는 12월 11일 종가 기준 · 투자 권유 아님", "brand": "마켓 시그널 랩"}
+     "note": "수치는 12월 11일 종가 기준 · 투자 권유 아님", "brand": "YOUR CHANNEL"}
   ],
   "captions": [
     {"from": {"sentence": 0, "offset": 0.15}, "to": {"sentence": 1, "offset": -0.05},

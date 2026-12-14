@@ -171,6 +171,7 @@ def build_chart(
     dpi: int = 200,
     out: str = "market-chart.png",
     font: str | None = None,
+    scale: float = 1.0,
 ) -> str:
     apply_font(font)
     data = sort_items(items, sort)
@@ -212,10 +213,10 @@ def build_chart(
         y = bar.get_y() + bar.get_height() / 2
         if v >= 0:
             ax.text(v + pad, y, fmt(v, unit), va="center", ha="left",
-                    fontsize=13, fontweight="bold", color=tc, zorder=5)
+                    fontsize=13 * scale, fontweight="bold", color=tc, zorder=5)
         else:
             ax.text(v - pad, y, fmt(v, unit), va="center", ha="right",
-                    fontsize=13, fontweight="bold", color=tc, zorder=5)
+                    fontsize=13 * scale, fontweight="bold", color=tc, zorder=5)
 
     lo_need = min(vals + [0]) - pad * 3.2
     hi_need = max(vals + [0]) + pad * 4.6  # 값 라벨이 잘리지 않도록 오른쪽 여유
@@ -234,20 +235,21 @@ def build_chart(
     for s in ("top", "right", "left"):
         ax.spines[s].set_visible(False)
     ax.spines["bottom"].set_color("#C9CDD2")
-    ax.tick_params(axis="y", length=0, labelsize=12.5, colors="#26282B")
-    ax.tick_params(axis="x", length=0, labelsize=10.5, colors="#8A8F98")
+    ax.tick_params(axis="y", length=0, labelsize=12.5 * scale, colors="#26282B")
+    ax.tick_params(axis="x", length=0, labelsize=10.5 * scale, colors="#8A8F98")
 
     if title:
         # 긴 제목은 글자를 줄여 한 줄에 맞춘다
-        tsize = 19 if len(title) <= 34 else max(13, int(19 * 34 / len(title)))
+        base = 19 * scale
+        tsize = base if len(title) <= 34 else max(13 * scale, int(base * 34 / len(title)))
         ax.set_title(title, fontsize=tsize, fontweight="bold", color="#111315",
                      loc="left", pad=46)
     if subtitle:
-        ssize = 11.5 if len(subtitle) <= 70 else max(9, int(11.5 * 70 / len(subtitle)))
+        ssize = 11.5 * scale if len(subtitle) <= 70 else max(9 * scale, int(11.5 * scale * 70 / len(subtitle)))
         ax.text(0, 1.028, subtitle, transform=ax.transAxes, fontsize=ssize,
                 color="#6B7078", ha="left", va="bottom")
     if source:
-        fig.text(0.012, 0.018, source, fontsize=9, color="#9AA0A6", ha="left")
+        fig.text(0.012, 0.018, source, fontsize=9 * scale, color="#9AA0A6", ha="left")
 
     fig.tight_layout(rect=[0, 0.03, 1, 1])
     out_dir = os.path.dirname(os.path.abspath(out))
@@ -270,8 +272,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--sort", default="desc", choices=["desc", "asc", "none"],
                    help="정렬: desc=큰 값이 위(기본), asc, none")
     p.add_argument("--accent", default=None, help="파란색으로 강조할 항목 이름")
-    p.add_argument("--width", type=float, default=9.2, help="가로 인치 (기본 9.2)")
-    p.add_argument("--height", type=float, default=5.6, help="세로 인치 (기본 5.6)")
+    p.add_argument("--preset", default="default", choices=["default", "mobile"],
+                   help="mobile: 폰 화면용 큰 글씨·좁은 폭(1080px) 프리셋. --width/--height 로 덮어쓸 수 있다")
+    p.add_argument("--width", type=float, default=None, help="가로 인치 (기본 9.2, mobile 프리셋 5.4)")
+    p.add_argument("--height", type=float, default=None, help="세로 인치 (기본 5.6, mobile 프리셋 3.7)")
     p.add_argument("--dpi", type=int, default=200)
     p.add_argument("--font", default=None, help="한글 폰트 파일 경로")
     p.add_argument("--out", default="market-chart.png", help="출력 PNG 경로")
@@ -295,8 +299,11 @@ def main(argv: list[str] | None = None) -> int:
     else:
         items = parse_data(a.data)
 
+    mobile = a.preset == "mobile"
+    width = a.width if a.width is not None else (5.4 if mobile else 9.2)
+    height = a.height if a.height is not None else (3.7 if mobile else 5.6)
     out = build_chart(items, title=title, subtitle=subtitle, source=source, unit=unit,
-                      sort=sort, accent=accent, figsize=(a.width, a.height),
+                      sort=sort, accent=accent, figsize=(width, height), scale=1.2 if mobile else 1.0,
                       dpi=a.dpi, out=a.out, font=a.font)
     print(out)
     return 0

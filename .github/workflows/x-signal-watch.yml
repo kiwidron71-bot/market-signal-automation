@@ -1,0 +1,69 @@
+# X 시그널 감시 — 5분 간격
+#
+# GitHub Actions 의 cron 최소 간격은 5분이지만 실제로는 수 분~수십 분 지연될 수 있다.
+# 정확한 5분 주기가 필요하면 개인 서버의 cron 을 쓴다.
+#
+# 흐름: watch_x_signals.py --once → 종료 코드 0(발행할 글 있음)일 때만 에이전트 실행
+name: x-signal-watch
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: x-signal
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check new market posts
+        id: check
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+        run: |
+          cd x_signal_watcher
+          set +e
+          python3 watch_x_signals.py --once > ../logs-x.json 2> ../logs-x.err
+          code=$?
+          set -e
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          cat ../logs-x.json || true
+          cat ../logs-x.err >&2 || true
+          # 0 = 발행 대상 있음, 1 = 없음(코베이시 큐 적재 포함), 2 = 오류
+          if [ "$code" = "2" ]; then exit 1; fi
+          exit 0
+
+      - name: Install Claude Code
+        if: steps.check.outputs.exit_code == '0'
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Publish signal
+        if: steps.check.outputs.exit_code == '0'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TZ: Asia/Seoul
+        run: |
+          claude -p "$(cat prompts/x_signal.md)" \
+            --allowedTools "Bash,Read,Write,WebSearch" || true
+
+      - name: Upload pending state
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: x-signal-${{ github.run_id }}
+          path: |
+            x_signal_watcher/state/
+            logs-x.json
+          if-no-files-found: ignore

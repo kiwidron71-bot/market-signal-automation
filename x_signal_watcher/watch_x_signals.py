@@ -23,8 +23,9 @@ X_BEARER_TOKEN=... python3 watch_x_signals.py --interval 300
 python3 watch_x_signals.py --fixture sample_response.json --dry-run
 
 종료 코드 (에이전트·크론 연동용)
-  0  새로 감지된 시장 영향 글이 있음 (stdout JSON, state/pending.json 에 기록)
-  1  새 글 없음 또는 모두 잡담/중복
+  0  바로 발행할 글(인물 발언·@DeItaone 속보)이 있음 → state/pending.json
+  1  없음. @KobeissiLetter 글만 있으면 state/kobeissi_queue.json 에 쌓고 1로 끝난다
+     (묶음 발행 일정이 따로 돌기 때문에 에이전트를 깨우지 않는다)
   2  오류 (토큰 없음, API 오류, 429 등)
 
 출력 JSON
@@ -60,6 +61,22 @@ DEFAULT_ACCOUNTS = [
     "DeItaone",          # 월터 블룸버그 속보
     "KobeissiLetter",    # 시장 속보·해설
 ]
+
+# 게시판 라우팅 — 계정별로 결과를 어디로 보낼지 정한다.
+#   big_mouth       : 인물 발언 → '빅마우스 시그널' 카테고리에 즉시 발행
+#   market_data     : 속보 계정 → '마켓 데이터 속보' 카테고리에 즉시 발행
+#   kobeissi_queue  : 코베이시 → 큐에만 쌓고, 하루 2회(08:30·16:00) 묶음 발행
+DEFAULT_ROUTES = {
+    "realdonaldtrump": "big_mouth",
+    "secscottbessent": "big_mouth",
+    "nicktimiraos": "big_mouth",
+    "elonmusk": "big_mouth",
+    "sama": "big_mouth",
+    "saylor": "big_mouth",
+    "billackman": "big_mouth",
+    "deitaone": "market_data",
+    "kobeissiletter": "kobeissi_queue",
+}
 
 # 시장 영향성 키워드 (기본값). --keywords-file 로 완전히 바꾸거나 --extra-keywords 로 추가.
 DEFAULT_KEYWORDS = [
@@ -165,8 +182,23 @@ def atomic_write(path: Path, data) -> None:
     os.replace(tmp, path)
 
 
+# 유료 멤버십·제품 단순 홍보 (2차 판별 전에 걸러 낸다)
+PROMO = re.compile(
+    r"(membership|subscribe (?:now|today|here)|link in bio|premium (?:members?|access)|"
+    r"sign up (?:now|today)|our (?:course|newsletter|discord|community)|"
+    r"(?:join|try) (?:our|the) (?:premium|pro|vip)|referral code|affiliate)",
+    re.IGNORECASE,
+)
+
+
+def route_for(handle: str, routes: dict[str, str]) -> str:
+    return routes.get((handle or "").lstrip("@").lower(), "big_mouth")
+
+
 def filter_posts(posts: list[dict], seen: set[str], kw: re.Pattern,
-                 min_len: int, allow_replies: bool = True) -> tuple[list[dict], int, int]:
+                 min_len: int, allow_replies: bool = True,
+                 routes: dict[str, str] | None = None,
+                 allow_promo: bool = False) -> tuple[list[dict], int, int]:
     """중복·잡담을 걸러 시장 영향 글만 남긴다. (matched, checked, skipped) 반환."""
     matched, skipped = [], 0
     for p in posts:
@@ -180,11 +212,15 @@ def filter_posts(posts: list[dict], seen: set[str], kw: re.Pattern,
         if len(text) < min_len:
             skipped += 1
             continue
+        if not allow_promo and PROMO.search(text):
+            skipped += 1
+            continue
         hits = sorted({m.group(0).lower() for m in kw.finditer(text)})
         if not hits:
             skipped += 1
             continue
-        p = dict(p, matched=hits, score=len(hits))
+        p = dict(p, matched=hits, score=len(hits),
+                 route=route_for(p.get("author", ""), routes or DEFAULT_ROUTES))
         matched.append(p)
     matched.sort(key=lambda d: (d["score"], d["time"]), reverse=True)
     return matched, len(posts), skipped
@@ -222,9 +258,14 @@ def run_once(args, kw: re.Pattern) -> int:
         posts = fetch_posts(args.accounts, token, base=args.api_base,
                             limit=args.limit, since=since)
 
-    matched, checked, skipped = filter_posts(posts, seen, kw, args.min_len)
+    matched, checked, skipped = filter_posts(posts, seen, kw, args.min_len,
+                                             routes=args.routes or DEFAULT_ROUTES,
+                                             allow_promo=args.allow_promo)
 
-    if matched and not args.dry_run:
+    urgent = [m for m in matched if m.get("route") != "kobeissi_queue"]
+    queued = [m for m in matched if m.get("route") == "kobeissi_queue"]
+
+    if urgent and not args.dry_run:
         pending_path = state_dir / "pending.json"
         pending = []
         if pending_path.exists():
@@ -233,8 +274,20 @@ def run_once(args, kw: re.Pattern) -> int:
             except Exception:
                 pending = []
         known = {p.get("url") for p in pending}
-        pending.extend(m for m in matched if m["url"] not in known)
+        pending.extend(m for m in urgent if m["url"] not in known)
         atomic_write(pending_path, pending[-200:])
+
+    if queued and not args.dry_run:
+        queue_path = state_dir / "kobeissi_queue.json"
+        queue = []
+        if queue_path.exists():
+            try:
+                queue = json.loads(queue_path.read_text(encoding="utf-8"))
+            except Exception:
+                queue = []
+        known_q = {q.get("url") for q in queue}
+        queue.extend(m for m in queued if m["url"] not in known_q)
+        atomic_write(queue_path, queue[-300:])
 
     if not args.dry_run:
         ids = list(seen) + [p["id"] for p in posts]
@@ -242,9 +295,11 @@ def run_once(args, kw: re.Pattern) -> int:
                       "last_check": datetime.now(timezone.utc).isoformat(timespec="seconds")})
         atomic_write(state_dir / "seen.json", state)
 
-    print(json.dumps({"new_market_posts": matched, "checked": checked, "skipped": skipped},
+    print(json.dumps({"new_market_posts": urgent, "queued_kobeissi": queued,
+                      "checked": checked, "skipped": skipped},
                      ensure_ascii=False, indent=2))
-    return 0 if matched else 1
+    # 0 = 바로 발행할 글이 있음 / 1 = 없음(코베이시 큐 적재만 한 경우 포함) / 2 = 오류
+    return 0 if urgent else 1
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -262,8 +317,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--state-dir", default="state", help="state 폴더 (seen.json, pending.json)")
     p.add_argument("--api-base", default=os.environ.get("X_API_BASE", "https://api.x.com/2"),
                    help="API 기본 URL (기본 https://api.x.com/2)")
+    p.add_argument("--routes-json", default=None,
+                   help="계정→게시판 라우팅 JSON 파일 (기본: 9계정 기본값)")
     p.add_argument("--fixture", help="저장된 API 응답 JSON으로 네트워크 없이 검사")
     p.add_argument("--dry-run", action="store_true", help="state를 쓰지 않고 결과만 출력")
+    p.add_argument("--allow-promo", action="store_true",
+                   help="멤버십·제품 홍보 글도 후보에 넣는다(기본은 제외)")
     p.add_argument("--print-query", action="store_true", help="검색 질의만 출력하고 끝낸다")
     a = p.parse_args(argv)
 
@@ -271,6 +330,11 @@ def main(argv: list[str] | None = None) -> int:
         print(build_query(a.accounts or DEFAULT_ACCOUNTS))
         return 0
 
+    a.routes = None
+    if a.routes_json:
+        a.routes = {k.lstrip("@").lower(): v for k, v in
+                    json.loads(Path(a.routes_json).read_text(encoding="utf-8")).items()
+                    if not k.startswith("_")}
     patterns = DEFAULT_KEYWORDS
     if a.keywords_file:
         raw = Path(a.keywords_file).read_text(encoding="utf-8").splitlines()

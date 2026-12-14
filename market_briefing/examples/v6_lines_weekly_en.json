@@ -1,0 +1,16 @@
+{
+  "_comment": "Weekly preview shorts v6 script example (English channel). K-12: numbers are written the way they should be spoken. Last line (s9) is the brand outro.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "lines": [
+    ["s1", "Three tests for US stocks this week", "3 tests for US stocks this week"],
+    ["s2", "Tuesday night, November producer prices, down point two percent expected", "Tue · Nov PPI -0.2% expected"],
+    ["s3", "Wednesday, retail sales, expected flat", "Wed · retail sales flat (0.0%)"],
+    ["s4", "Oracle reports early Tuesday, revenue near twenty one billion dollars", "Oracle · early Tue (KST) · rev. $21.3B"],
+    ["s5", "Micron reports early Friday, up four percent last week", "Micron · early Fri (KST) · +4.1% week"],
+    ["s6", "Banks have fallen ten sessions straight, the longest since two thousand five", "Banks · 10 straight down days · longest since 2005"],
+    ["s7", "Friday adds the Bank of Japan and a quarterly options expiry", "Fri · BOJ · quad witching · Nasdaq-100 rebalance"],
+    ["s8", "Watch semis and cloud", "Semis / AI infra MU·NVDA·AVGO · Cloud ORCL·MSFT"],
+    ["s9", "Market Daily Brief", "Market Daily Brief"]
+  ]
+}

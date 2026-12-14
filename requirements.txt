@@ -1,8 +1,14 @@
 # 파이썬 패키지 (Python 3.9+)
+numpy>=1.24
+pandas>=2.0
 matplotlib>=3.6
 Pillow>=10.1
 edge-tts>=7.0
+yfinance>=0.2.40
 
-# 시스템 패키지
+# 선택: 블로그 모바일 360px 실제 렌더링 점검 (market_briefing/tools/check_mobile_width.py)
+# pip install playwright && playwright install chromium
+
+# 시스템 패키지 (pip 아님)
 # ffmpeg  — 쇼츠 mp4 인코딩·오디오 합치기 (apt install ffmpeg / brew install ffmpeg)
-# 한글 폰트 — fonts-noto-cjk 또는 fonts-nanum (리눅스)
+# 한글 폰트 — fonts-noto-cjk 또는 fonts-nanum (리눅스), Pretendard 는 market_briefing/assets/fonts/README.md

@@ -4,17 +4,38 @@
 !.env.example
 *.token
 *.key
+my-profile.env
 
 # 실행 상태 / 산출물
 state/
 logs/
 drafts/
+out/
+_tts/
+_v6_tts/
+_v6w_tts/
+_v6_photos/
+_v6_fonts/
 _frames_slide/
 _frames_ai/
 _frames_v4/
+_stills/
 ai_frames/
+*.mp3
 *.mp4
+*.wav
 *.tmp
+
+# 퀀트 시세 캐시 / 중간 결과
+quant_lab/data_4h_cache/
+quant_lab/data_1d_cache/
+quant_lab/__pycache__/
+quant_lab/*.png
+
+# 폰트 파일 (라이선스·용량 — assets/fonts/README.md 참고)
+market_briefing/assets/fonts/*.otf
+market_briefing/assets/fonts/*.ttf
+market_briefing/assets/fonts/*.ttc
 
 # 파이썬
 __pycache__/
@@ -22,6 +43,8 @@ __pycache__/
 .venv/
 venv/
 
-# OS
+# OS / 에디터
 .DS_Store
 Thumbs.db
+.idea/
+.vscode/

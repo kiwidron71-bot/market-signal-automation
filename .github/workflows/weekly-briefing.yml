@@ -1,0 +1,61 @@
+# 주말 브리핑 — 일요일 주간 요약 / 월요일 주간 프리뷰 (07:00 KST)
+# 일 07:00 KST = 토 22:00 UTC, 월 07:00 KST = 일 22:00 UTC
+name: weekly-market-briefing
+
+on:
+  schedule:
+    - cron: "0 22 * * 6"   # 일요일 07:00 KST — 지난 주 요약
+    - cron: "0 22 * * 0"   # 월요일 07:00 KST — 이번 주 프리뷰
+  workflow_dispatch:
+
+concurrency:
+  group: weekly-briefing
+  cancel-in-progress: false
+
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install system deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-cjk
+
+      - name: Install python deps
+        run: pip install -r requirements.txt
+
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Run weekend briefing
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TZ: Asia/Seoul
+        run: |
+          mkdir -p drafts logs
+          # UTC 요일로 분기: 토(6)=일요일 KST, 일(0)=월요일 KST
+          PROMPT=prompts/weekly_recap.md
+          if [ "$(date -u +%u)" = "7" ]; then PROMPT=prompts/weekly_preview.md; fi
+          echo "prompt: $PROMPT"
+          claude -p "$(cat $PROMPT)" \
+            --allowedTools "Bash,Read,Write,WebSearch" \
+            >> logs/weekly.log 2>&1 || true
+          tail -n 80 logs/weekly.log
+
+      - name: Upload drafts
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-briefing-${{ github.run_id }}
+          path: |
+            drafts/
+            logs/
+          if-no-files-found: warn

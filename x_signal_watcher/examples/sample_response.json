@@ -1,0 +1,43 @@
+{
+  "_comment": "watch_x_signals.py --fixture 점검용 가짜 응답(X API v2 /2/tweets/search/recent 형식). 실제 네트워크 없이 필터·라우팅만 시험한다.",
+  "data": [
+    {
+      "id": "9001",
+      "author_id": "u_deitaone",
+      "created_at": "2026-12-12T21:30:00.000Z",
+      "text": "*FED'S WILLIAMS: FURTHER RATE CUTS POSSIBLE IN COMING MONTHS AS INFLATION COOLS"
+    },
+    {
+      "id": "9002",
+      "author_id": "u_kobeissi",
+      "created_at": "2026-12-12T21:10:00.000Z",
+      "text": "BREAKING: US 10-year Treasury yield drops below 4.90% for the first time since November."
+    },
+    {
+      "id": "9003",
+      "author_id": "u_elon",
+      "created_at": "2026-12-12T20:40:00.000Z",
+      "text": "Tesla energy storage deployments hit another record this quarter. Data centers are the bottleneck now."
+    },
+    {
+      "id": "9004",
+      "author_id": "u_trump",
+      "created_at": "2026-12-12T20:10:00.000Z",
+      "text": "Great meeting today!"
+    },
+    {
+      "id": "9005",
+      "author_id": "u_kobeissi",
+      "created_at": "2026-12-12T20:00:00.000Z",
+      "text": "Join our premium membership for weekly market research and trade ideas — link in bio."
+    }
+  ],
+  "includes": {
+    "users": [
+      {"id": "u_deitaone", "username": "DeItaone", "name": "Walter Bloomberg"},
+      {"id": "u_kobeissi", "username": "KobeissiLetter", "name": "The Kobeissi Letter"},
+      {"id": "u_elon", "username": "elonmusk", "name": "Elon Musk"},
+      {"id": "u_trump", "username": "realDonaldTrump", "name": "Donald J. Trump"}
+    ]
+  }
+}

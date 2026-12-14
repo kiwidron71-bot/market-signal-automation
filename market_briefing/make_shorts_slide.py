@@ -32,7 +32,7 @@ slide_spec.json (모든 키는 선택, 없는 장면은 자동으로 건너뜀)
     "image": "cartoon.png", "heading": "다음 주 체크포인트",
     "items": [{"head": "마이크론 실적", "sub": "18일 새벽 · HBM 수주잔고"}]
   },
-  "outro": {"brand": "마켓 시그널 랩", "tagline": "매일 아침 1분 시황",
+  "outro": {"brand": "YOUR CHANNEL", "tagline": "매일 아침 1분 시황",
             "note": "수치는 12월 11일(금) 종가 기준\n투자 권유가 아닙니다"},
   "durations": {"summary": 6, "chart": 7, "visual": 6, "outro": 4},
   "fps": 30

@@ -24,7 +24,7 @@ ai_spec.json (모든 키는 선택)
                {"start": 2.8, "end": 5.6, "text": "WTI -5.75% · 브렌트 -6.00%", "color": "red"}],
   "outro": {"heading": "다음 주 체크포인트",
             "items": [{"head": "마이크론 실적", "sub": "18일 새벽 · HBM 수주잔고"}],
-            "brand": "마켓 시그널 랩", "tagline": "매일 아침 1분 시황",
+            "brand": "YOUR CHANNEL", "tagline": "매일 아침 1분 시황",
             "note": "수치는 12월 11일(금) 종가 기준\\n투자 권유가 아닙니다"},
   "durations": {"intro": 2.5, "clip": 8.0, "outro": 5.0}
 }

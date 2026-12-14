@@ -1,0 +1,16 @@
+{
+  "_comment": "wikimedia_photos.py --map 입력 예시. 왼쪽은 Commons 파일 제목, 오른쪽은 쇼츠 스펙에서 쓰는 사진 파일명. 매일 쓰는 사진을 이 표에 계속 추가한다.",
+  "File:Donald Trump official portrait.jpg": "trump_portrait.jpg",
+  "File:United States Capitol west front edit2.jpg": "capitol.jpg",
+  "File:US Capitol dome Jan 2006.jpg": "capitol_dome.jpg",
+  "File:New York Stock Exchange.jpg": "nyse6.jpg",
+  "File:Eccles Building (26088200676).jpg": "fed.jpg",
+  "File:Oil terminal.jpg": "terminal.jpg",
+  "File:Night at Valero Refinery in Chalmette Louisiana 01.jpg": "refinery_jx.jpg",
+  "File:Gold bullion bars.jpg": "gold2.jpg",
+  "File:BalticServers data center.jpg": "datacenter.jpg",
+  "File:The interior of Hamilton Place Mall in Chattanooga, Tennessee.jpg": "mall.jpg",
+  "File:Oracle Headquarters in Redwood City.jpg": "oracle_hq.jpg",
+  "File:Micron Fab in Taichung, Taiwan.jpeg": "micron_fab.jpg",
+  "File:The Pentagon US Department of Defense building.jpg": "pentagon.jpg"
+}

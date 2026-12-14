@@ -1,0 +1,62 @@
+# 화~토 07:00 KST = 월~금 22:00 UTC — 미국 증시 일간 시황 초안 + 쇼츠 렌더
+#
+# 준비: 저장소 Settings → Secrets and variables → Actions 에
+#   ANTHROPIC_API_KEY   (Claude Code 실행용)
+#   X_BEARER_TOKEN      (X 감시까지 돌릴 때)
+# 를 넣는다. 발행(블로그 업로드)은 로그인 세션이 필요하므로 CI에서는 '초안 생성'까지만 하고
+# 결과를 artifact 로 남기는 구성을 권장한다.
+name: daily-market-briefing
+
+on:
+  schedule:
+    - cron: "0 22 * * 1-5"   # 화~토 07:00 KST
+  workflow_dispatch:
+
+concurrency:
+  group: daily-briefing
+  cancel-in-progress: false
+
+jobs:
+  briefing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install system deps (ffmpeg + 한글 폰트)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-cjk
+
+      - name: Install python deps
+        run: pip install -r requirements.txt
+
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Run daily briefing agent
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+          TZ: Asia/Seoul
+        run: |
+          mkdir -p drafts logs
+          claude -p "$(cat prompts/daily_briefing.md)" \
+            --allowedTools "Bash,Read,Write,WebSearch" \
+            >> logs/daily.log 2>&1 || true
+          tail -n 80 logs/daily.log
+
+      - name: Upload drafts
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-briefing-${{ github.run_id }}
+          path: |
+            drafts/
+            logs/
+          if-no-files-found: warn
